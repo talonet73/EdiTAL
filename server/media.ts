@@ -238,8 +238,8 @@ export async function exportMedia(body: any, options:{screenshot?:boolean}={}) {
         if(sub.style==='karaoke'&&sub.words?.length){
           const layout=karaokeLayout(sub,width,height);let current=layer;
           for(const [wi,word] of layout.words.entries()){
-            const file=`kw${i}_${wi}.txt`;await fs.writeFile(path.join(temp,file),word.text);const tag=`kt${i}_${wi}`;filters.push(`[${current}]drawtext=textfile='${file}'${monoFont}:expansion=none:fontsize=${layout.font}:fontcolor=white:x=${word.x}:y=${word.y}:alpha='${alpha}':enable='gte(t,${start})*lt(t,${end})'[${tag}]`);current=tag;
-            const startWord=Math.max(start,word.startTime),endWord=Math.min(end,word.endTime);if(endWord>startWord){const active=`ka${i}_${wi}`;filters.push(`[${current}]drawtext=textfile='${file}'${monoFont}:expansion=none:fontsize=${layout.font}:fontcolor=white:box=1:boxcolor=${hi}@0.95:boxborderw=4:x=${word.x}:y=${word.y}:alpha='${alpha}':enable='gte(t,${startWord})*lt(t,${endWord})'[${active}]`);current=active;}
+            const file=`kw${i}_${wi}.txt`;await fs.writeFile(path.join(temp,file),word.text);const tag=`kt${i}_${wi}`;filters.push(`[${current}]drawtext=textfile='${file}'${monoFont}:expansion=none:y_align=font:fontsize=${layout.font}:fontcolor=white:x=${word.x}:y=${word.y}:alpha='${alpha}':enable='gte(t,${start})*lt(t,${end})'[${tag}]`);current=tag;
+            const startWord=Math.max(start,word.startTime),endWord=Math.min(end,word.endTime);if(endWord>startWord){const active=`ka${i}_${wi}`;filters.push(`[${current}]drawtext=textfile='${file}'${monoFont}:expansion=none:y_align=font:fontsize=${layout.font}:fontcolor=white:box=1:boxcolor=${hi}@0.95:boxborderw=4:x=${word.x}:y=${word.y}:alpha='${alpha}':enable='gte(t,${startWord})*lt(t,${endWord})'[${active}]`);current=active;}
           }layer=current;continue;
         }
         const textPath = path.join(temp, `${i}.txt`);
@@ -248,7 +248,10 @@ export async function exportMedia(body: any, options:{screenshot?:boolean}={}) {
         await fs.writeFile(textPath, spaced);
         const next = `sub${i}`;
         const ls=Math.round((sub.lineSpacing??1)*8);
-        filters.push(`[${layer}]drawtext=textfile='${i}.txt'${font}:expansion=none:fontsize=${Math.round(height / 24)}:fontcolor=yellow:box=1:boxcolor=black@0.75:boxborderw=8:line_spacing=${ls}:x=(w-text_w)/2:y=h-text_h-30-${row*Math.round(height/24)*2}:alpha='${alpha}':enable='gte(t,${start})*lt(t,${end})'[${next}]`); layer = next;
+        // Posizione trascinata sul monitor (centro 0-1), come nell'anteprima; altrimenti posizione predefinita in basso.
+        const pos=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)?Math.min(1,Math.max(0,v)):undefined,px=pos(sub.positionX),py=pos(sub.positionY);
+        const placement=`x=${px===undefined?'(w-text_w)/2':`'max(0,min(w-text_w,${px}*w-text_w/2))'`}:y=${py===undefined?`h-text_h-30-${row*Math.round(height/24)*2}`:`'max(0,min(h-text_h,${py}*h-text_h/2))'`}`;
+        filters.push(`[${layer}]drawtext=textfile='${i}.txt'${font}:expansion=none:y_align=font:fontsize=${Math.round(height / 24)}:fontcolor=yellow:box=1:boxcolor=black@0.75:boxborderw=8:line_spacing=${ls}:${placement}:alpha='${alpha}':enable='gte(t,${start})*lt(t,${end})'[${next}]`); layer = next;
       }
     }
     // Load the graph from a file using FFmpeg's current option-file syntax. The

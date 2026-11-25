@@ -4,6 +4,34 @@
 
 Editor video locale con React, Express, FFmpeg e strumenti MCP per Claude e ChatGPT.
 
+## Panoramica
+
+EdiTAL è un editor video per Windows che lavora tutto in locale: monti video, audio e immagini su una timeline a piste, aggiungi sottotitoli trascritti in automatico con Whisper, correggi il colore con ruote, primarie e curve, mixi l'audio ed esporti in MP4, MOV, MKV, WEBM, audio o immagine. Claude e ChatGPT possono comandare l'editor tramite MCP.
+
+**In breve**
+- Timeline a piste TESTO, EFFECTS, VIDEO, AUDIO e IMMAGINI, con taglio, copia, velocità e dissolvenze
+- Sottotitoli automatici (Whisper, offline) con lettere accentate corrette e stile karaoke
+- Sottotitoli trascinabili sul monitor con aggancio al centro; più sottotitoli si uniscono in un blocco unico
+- COLOR in stile DaVinci: ruote Lift/Gamma/Gain/Offset, primarie, curve RGB e scopes
+- Mixer AUDIO con volume, panorama, compressione e riduzione rumore
+- Effetti, transizioni, regolazioni, rimozione sfondo, AI Cut dei silenzi, Pen Mask
+- Esportazione con FFmpeg, anteprima e stima del peso del file
+
+### Come funziona
+
+| | |
+|---|---|
+| ![Editor](docs/screenshots/01-editor-video.png) | ![Sottotitolo trascinabile](docs/screenshots/02-sottotitolo-trascinabile.png) |
+| **Editor**: stage dei file, player e timeline a piste. Doppio clic su un file per metterlo sulla timeline. | **Sottotitoli a mano**: clicca e trascina il testo sul monitor; vicino al centro si aggancia da solo. |
+| ![Unisci sottotitoli](docs/screenshots/03-unisci-sottotitoli.png) | ![Blocco unito spostato](docs/screenshots/04-blocco-unito-spostato.png) |
+| **Unisci**: tasto destro su un sottotitolo → *Seleziona tutti i sottotitoli della pista* → *UNISCI*. | **Un blocco, una posizione**: ogni frase mantiene i suoi tempi, la posizione vale per tutte. *Separa* per tornare ai singoli. |
+| ![Captions](docs/screenshots/05-captions.png) | ![Export](docs/screenshots/10-export.png) |
+| **Captions**: *Trascrivi audio*, correggi, scegli font (Arial e Segoe UI per le accentate), karaoke e spaziature, poi *GENERATE*. | **Esporta**: formato, risoluzione e peso del file, con anteprima. |
+| ![COLOR ruote](docs/screenshots/06-color-ruote.png) | ![COLOR curve](docs/screenshots/08-color-curve.png) |
+| **COLOR · Ruote**: originale e corretto affiancati, ruote colorate, scopes. Trascina, doppio clic per resettare. | **COLOR · Curve**: Master, Rosso, Verde e Blu; trascina il punto più vicino. |
+| ![COLOR primarie](docs/screenshots/07-color-primarie.png) | ![AUDIO](docs/screenshots/09-audio.png) |
+| **COLOR · Primarie**: esposizione, contrasto, temperatura, saturazione e altro. | **AUDIO**: mixer per pista e master con manopole. |
+
 **Aggiornamento UI 16 novembre 2026**: interfaccia resa più glossy e accattivante con glassmorphism, gradienti premium, glow sugli elementi attivi, scrollbars luminose e hover effects. Tema dark migliorato mantenendo piena compatibilità funzionale.
 
 ## Versione completa ripristinata
